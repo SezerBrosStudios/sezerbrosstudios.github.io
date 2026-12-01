@@ -37,7 +37,14 @@
       text-decoration: none;
       font-size: 12.5px;
       font-weight: 700;
+      cursor: pointer;
     }
+    .nav-pill.active {
+      background: #fde047;
+      color: #0b1024;
+      border-color: #fde047;
+    }
+    .hidden { display: none; }
     h1 { color: #fde047; margin-top: 0; font-size: 24px; }
     h2 { color: #93c5fd; margin-top: 26px; font-size: 16.5px; }
     p, li { color: #cbd5e1; font-size: 14px; }
@@ -60,9 +67,9 @@
 <body>
   <div class="wrap">
     <div class="nav-bar">
-      <a class="nav-pill" href="#tr">Türkçe</a>
-      <a class="nav-pill" href="#en">English</a>
-      <a class="nav-pill" href="terms.html">Kullanım Koşulları / Terms of Service</a>
+      <a id="btnTr" class="nav-pill" href="#tr">Türkçe</a>
+      <a id="btnEn" class="nav-pill" href="#en">English</a>
+      <a id="otherDocLink" class="nav-pill" href="terms.html">Kullanım Koşulları / Terms of Service</a>
     </div>
 
     <section id="tr">
@@ -151,7 +158,7 @@
       </ul>
     </section>
 
-    <hr />
+    <hr id="langDivider" />
 
     <section id="en">
       <h1>WorBlock — Privacy Policy</h1>
@@ -239,5 +246,56 @@
       </ul>
     </section>
   </div>
+  <script>
+    (function () {
+      var trSec = document.getElementById("tr");
+      var enSec = document.getElementById("en");
+      var divEl = document.getElementById("langDivider");
+      var btnTr = document.getElementById("btnTr");
+      var btnEn = document.getElementById("btnEn");
+      var otherLink = document.getElementById("otherDocLink");
+
+      function detectLang() {
+        var h = (window.location.hash || "").toLowerCase();
+        if (h === "#en" || h.indexOf("#en-") === 0) return "en";
+        if (h === "#tr" || h.indexOf("#tr-") === 0) return "tr";
+        var nav = (navigator.language || "").toLowerCase();
+        return nav.indexOf("tr") === 0 ? "tr" : "en";
+      }
+
+      function applyLang(lang) {
+        var isEn = lang === "en";
+        document.documentElement.lang = isEn ? "en" : "tr";
+        document.title = isEn
+          ? "WorBlock — Privacy Policy | Sezer Bros Studios"
+          : "WorBlock — Gizlilik Politikası | Sezer Bros Studios";
+        if (trSec) trSec.classList.toggle("hidden", isEn);
+        if (enSec) enSec.classList.toggle("hidden", !isEn);
+        if (divEl) divEl.classList.add("hidden");
+        if (btnTr) btnTr.classList.toggle("active", !isEn);
+        if (btnEn) btnEn.classList.toggle("active", isEn);
+        if (otherLink) {
+          otherLink.href = isEn ? "terms.html#en" : "terms.html#tr";
+          otherLink.textContent = isEn ? "Terms of Service" : "Kullanım Koşulları";
+        }
+      }
+
+      if (btnTr) btnTr.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (window.location.hash !== "#tr") history.replaceState(null, "", "#tr");
+        applyLang("tr");
+      });
+      if (btnEn) btnEn.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (window.location.hash !== "#en") history.replaceState(null, "", "#en");
+        applyLang("en");
+      });
+      window.addEventListener("hashchange", function () {
+        applyLang(detectLang());
+      });
+
+      applyLang(detectLang());
+    })();
+  </script>
 </body>
 </html>
