@@ -584,8 +584,9 @@
 
     .phone-frame {
       height: clamp(520px, 84svh, 900px);
-      width: auto;
+      width: calc(clamp(520px, 84svh, 900px) * 479 / 1024);
       max-width: 42vw;
+      flex-shrink: 0;
       aspect-ratio: 479 / 1024;
       border-radius: 26px;
       border: 1px solid var(--border);
@@ -604,6 +605,8 @@
 
     .carousel-slide {
       flex: 0 0 100%;
+      min-width: 100%;
+      width: 100%;
       height: 100%;
       padding: 0;
       background-color: var(--surface);
@@ -753,10 +756,12 @@
 
       .carousel-wrap {
         justify-self: center;
+        width: 100%;
       }
 
       .carousel-stage {
         gap: 0.5rem;
+        justify-content: center;
       }
 
       .carousel-btn {
@@ -765,9 +770,10 @@
       }
 
       .phone-frame {
-        height: min(64svh, 520px);
-        width: auto;
-        max-width: 72vw;
+        width: min(56vw, 250px);
+        height: calc(min(56vw, 250px) * 1024 / 479);
+        max-width: none;
+        flex-shrink: 0;
         border-radius: 20px;
       }
 
@@ -914,13 +920,13 @@
                   <img src="./assets/worblock-ss-1.jpg" alt="WorBlock splash screen" />
                 </div>
                 <div class="carousel-slide">
-                  <img src="./assets/worblock-ss-2.jpg" alt="WorBlock Adventure mode" loading="lazy" />
+                  <img src="./assets/worblock-ss-2.jpg" alt="WorBlock Adventure mode" />
                 </div>
                 <div class="carousel-slide">
-                  <img src="./assets/worblock-ss-3.jpg" alt="WorBlock Endless mode" loading="lazy" />
+                  <img src="./assets/worblock-ss-3.jpg" alt="WorBlock Endless mode" />
                 </div>
                 <div class="carousel-slide">
-                  <img src="./assets/worblock-ss-4.jpg" alt="WorBlock Hard mode" loading="lazy" />
+                  <img src="./assets/worblock-ss-4.jpg" alt="WorBlock Hard mode" />
                 </div>
               </div>
             </div>
