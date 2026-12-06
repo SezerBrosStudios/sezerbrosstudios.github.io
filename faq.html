@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorBlock — SSS / FAQ | Sezer Bros Studios</title>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1024;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 24px 16px 56px;
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #131b38;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 24px 22px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+    }
+    .contact-btn:hover { filter: brightness(1.08); }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    details.faq-item {
+      background: rgba(11, 16, 36, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    details.faq-item[open] {
+      border-color: rgba(96, 165, 250, 0.45);
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      color: #f8fafc;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 800;
+      color: #60a5fa;
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+    .footer a:hover { text-decoration: underline; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <h1 id="pageTitle">WorBlock — Sıkça Sorulan Sorular</h1>
+        <p id="pageSub">Sezer Bros Studios · Yardım &amp; Destek Merkezi</p>
+      </div>
+      <div class="actions">
+        <button id="langSwitchBtn" type="button" class="lang-btn">EN</button>
+        <a id="contactMailBtn" class="contact-btn" href="mailto:sezerstudios05@gmail.com?subject=WorBlock%20Destek">
+          ✉ <span id="contactBtnLabel">İletişim</span>
+        </a>
+      </div>
+    </header>
+
+    <section id="faqTr" class="faq-list">
+      <details class="faq-item" open>
+        <summary>WorBlock nasıl oynanır?</summary>
+        <p>Alttaki 4×4 harf ızgarasından parmağını kaydırarak 3 ile 7 harf arasında geçerli bir kelime oluştur. Oluşan kelime bloğunu üstteki tahtaya sürükleyip bırakarak tam satırları ve sütunları patlat, kombolarla yüksek skora ulaş!</p>
+      </details>
+      <details class="faq-item">
+        <summary>Oyun modları arasındaki farklar nelerdir?</summary>
+        <p><strong>Hikâye (Macera):</strong> 8×8 tahtada bulutları temizleyerek sahneleri açarsın.<br><strong>Sonsuz Mod:</strong> 10×10 tahtada 8x kombo merdiveni ve Altın Karolarla rekor kırarsın.<br><strong>Zorlu Mod:</strong> Ekstra engellerle daha yüksek mücadele ve daha büyük ödüller sunar.</p>
+      </details>
+      <details class="faq-item">
+        <summary>İnternetsiz oynayabilir miyim?</summary>
+        <p>Evet! WorBlock tamamen çevrimdışı oynanabilir. Yalnızca ödüllü reklam izlemek, mağazadan gerçek parayla paket almak ve günlük ödül saat doğrulaması için internet gerekir.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Reklamlar zorunlu mu?</summary>
+        <p>Hayır. WorBlock'ta zorunlu geçiş reklamı veya oyun ekranını kaplayan banner reklamı yoktur. Ödüllü videolar tamamen isteğe bağlıdır (ekstra ödül veya dirilme için).</p>
+      </details>
+      <details class="faq-item">
+        <summary>Satın aldığım paket veya altınlar gelmezse ne yapmalıyım?</summary>
+        <p>Ödemeniz Google Play tarafından onaylandıktan sonra oyun açılışında otomatik olarak teslim edilir. Bekleyen (ör. mobil ödeme/havale) işlemler onaylandığında hesabınıza eklenir. Sorun yaşarsanız sağ üstteki <strong>İletişim</strong> butonundan sipariş numaranızla bize yazabilirsiniz.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Günlük ödüllerim neden kilitlendi ("Saat Ayarı Geçersiz")?</summary>
+        <p>Günlük giriş ödülleri ve video ödülleri gerçek sunucu saatiyle korunur. Cihaz tarih/saat ayarınız otomatik değilse veya ileri/geri alınmışsa güvenlik kilidi devreye girer. Telefonunuzun Tarih ve Saat ayarını "Otomatik" yaptığınızda ödüller hemen açılır.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Verilerim ve gizliliğim nasıl korunuyor?</summary>
+        <p>Oyun ilerlemeniz ve cüzdanınız cihazınızda saklanır. Avrupa (AEA/Birleşik Krallık) bölgesindeki oyuncular Ayarlar → Reklam Gizliliği menüsünden reklam tercihlerini istedikleri zaman güncelleyebilir.</p>
+      </details>
+    </section>
+
+    <section id="faqEn" class="faq-list hidden">
+      <details class="faq-item" open>
+        <summary>How do I play WorBlock?</summary>
+        <p>Swipe across the 4×4 letter grid at the bottom to craft a valid 3 to 7-letter word. Drag and drop the generated word block onto the main board to clear full rows and columns and build combos!</p>
+      </details>
+      <details class="faq-item">
+        <summary>What are the differences between game modes?</summary>
+        <p><strong>Story (Adventure):</strong> Clear clouds on an 8×8 board to reveal illustrated scenes.<br><strong>Endless Mode:</strong> Play on a 10×10 board with up to 8x combos and Gold Tiles.<br><strong>Hardcore Mode:</strong> Tougher challenges with penalty blocks and bigger coin rewards.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I play offline?</summary>
+        <p>Yes! WorBlock is fully playable offline. An internet connection is only needed for optional rewarded videos, Google Play purchases, and daily reward time verification.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Are ads forced during gameplay?</summary>
+        <p>No. WorBlock has zero forced interstitial ads and zero banner ads. Rewarded videos are 100% optional.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What if my in-app purchase didn't arrive immediately?</summary>
+        <p>Confirmed Google Play purchases are automatically delivered when you return to the game. Pending payments are granted once confirmed. If you still need help, tap <strong>Contact</strong> in the top-right corner and share your order ID.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why do my daily rewards say "Invalid Device Time"?</summary>
+        <p>Daily login bonuses and video rewards are protected against clock tampering. Set your phone's Date &amp; Time to "Automatic" and reopen the game to unlock them.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How is my privacy handled?</summary>
+        <p>Game progress is stored locally on your device. Players in the EEA/UK can manage their ad consent choices anytime via Settings → Ad Privacy.</p>
+      </details>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Sezer Bros Studios</span>
+      <nav class="footer-links">
+        <a href="index.html" id="linkHome">Ana Sayfa</a>
+        <a href="privacy-policy.html" id="linkPrivacy">Gizlilik Politikası</a>
+        <a href="terms.html" id="linkTerms">Kullanım Koşulları</a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      function detectLang() {
+        const h = (window.location.hash || "").toLowerCase();
+        if (h === "#en" || h.indexOf("lang=en") !== -1) return "en";
+        if (h === "#tr" || h.indexOf("lang=tr") !== -1) return "tr";
+        const nav = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+        return nav.startsWith("tr") ? "tr" : "en";
+      }
+
+      let current = detectLang();
+
+      function apply(lang) {
+        current = lang === "en" ? "en" : "tr";
+        document.documentElement.lang = current;
+        const isEn = current === "en";
+        document.getElementById("faqTr").classList.toggle("hidden", isEn);
+        document.getElementById("faqEn").classList.toggle("hidden", !isEn);
+        document.getElementById("pageTitle").textContent = isEn
+          ? "WorBlock — Frequently Asked Questions"
+          : "WorBlock — Sıkça Sorulan Sorular";
+        document.getElementById("pageSub").textContent = isEn
+          ? "Sezer Bros Studios · Help & Support Center"
+          : "Sezer Bros Studios · Yardım & Destek Merkezi";
+        document.getElementById("langSwitchBtn").textContent = isEn ? "TR" : "EN";
+        document.getElementById("contactBtnLabel").textContent = isEn ? "Contact" : "İletişim";
+        document.getElementById("contactMailBtn").href = isEn
+          ? "mailto:sezerstudios05@gmail.com?subject=WorBlock%20Support"
+          : "mailto:sezerstudios05@gmail.com?subject=WorBlock%20Destek";
+        document.getElementById("linkHome").textContent = isEn ? "Home" : "Ana Sayfa";
+        document.getElementById("linkPrivacy").textContent = isEn ? "Privacy Policy" : "Gizlilik Politikası";
+        document.getElementById("linkTerms").textContent = isEn ? "Terms of Service" : "Kullanım Koşulları";
+        document.getElementById("linkPrivacy").href = "privacy-policy.html#" + current;
+        document.getElementById("linkTerms").href = "terms.html#" + current;
+      }
+
+      document.getElementById("langSwitchBtn").addEventListener("click", function () {
+        apply(current === "tr" ? "en" : "tr");
+      });
+      window.addEventListener("hashchange", function () {
+        apply(detectLang());
+      });
+
+      apply(current);
+    })();
+  </script>
+</body>
+</html>
